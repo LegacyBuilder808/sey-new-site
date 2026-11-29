@@ -27,3 +27,4 @@ footer.site{border-top:1px solid var(--line);padding:clamp(48px,6vw,88px) var(--
 .formbox iframe{width:100%;border:0}
 @media(max-width:400px){.fgrid>*{min-width:0}.fgrid .btn{white-space:normal;padding:16px 18px}.hero-copy,.hero-copy h1{max-width:100%;overflow-wrap:anywhere}}
 @media(max-width:400px){.fgrid a{overflow-wrap:anywhere;letter-spacing:.06em}}
+@media(max-width:400px){main a[href^="mailto:"]{overflow-wrap:anywhere}}
