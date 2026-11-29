@@ -25,3 +25,4 @@ footer.site{border-top:1px solid var(--line);padding:clamp(48px,6vw,88px) var(--
 
 .nlpreview{display:grid;gap:18px}.nlpreview label{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:grid;gap:8px}.nlpreview input{font:400 18px var(--gar);padding:16px;background:#141414;border:1px solid var(--line);color:#fff;width:100%}.nlpreview small{font:500 11px/1.5 var(--sans);color:#8a8579;letter-spacing:.04em}
 .formbox iframe{width:100%;border:0}
+@media(max-width:400px){.fgrid>*{min-width:0}.fgrid .btn{white-space:normal;padding:16px 18px}.hero-copy,.hero-copy h1{max-width:100%;overflow-wrap:anywhere}}
