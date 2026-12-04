@@ -65,3 +65,7 @@ h3.price{font-size:clamp(40px,5vw,64px);color:var(--gold)}
 .formbox.wide{max-width:820px}
 
 .cohort-line{font:500 14px var(--sans);letter-spacing:.03em;color:#cfc9bc;margin:-14px 0 30px;max-width:34em;line-height:1.6}.cohort-line b{color:var(--gold)}
+
+.el-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,64px);align-items:center}
+.el-art{margin:0}.el-art img{width:100%;height:auto;border:1px solid rgba(212,169,76,.45);box-shadow:0 30px 90px rgba(0,0,0,.6)}
+@media(max-width:900px){.el-grid{grid-template-columns:1fr}.el-art{max-width:520px}}

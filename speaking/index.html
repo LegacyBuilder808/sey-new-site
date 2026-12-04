@@ -240,6 +240,7 @@ form .btn{grid-column:1/-1;margin-top:6px}
 /* final */
 .final{position:relative;min-height:80svh;display:grid;place-items:center;text-align:center;overflow:hidden;isolation:isolate;border-top:1px solid var(--line)}
 .final img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;z-index:-2;opacity:.55}
+@media(min-width:760px){.final img{object-position:50% 0}}
 .final::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 50% 50%,rgba(5,5,5,.35),var(--black) 85%),linear-gradient(0deg,var(--black),transparent 30%)}
 .final h2{font-size:clamp(38px,7vw,104px);max-width:11em;margin:22px auto 28px}
 .final p{max-width:32em;margin:0 auto 42px;color:#e3ded2;font-size:clamp(19px,1.6vw,24px)}
@@ -254,7 +255,7 @@ footer a{text-decoration:none;color:var(--gold)}
 
 <nav class="top" id="nav" aria-label="Primary"><a class="logo" href="/">Shameer <b>Lorde</b></a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button><div class="links"><a href="/">Home</a><a href="/about/">About</a><a href="/execution-lab/">Execution Lab</a><a href="/speaking/" aria-current="page">Speaking</a><a href="/media/">Media</a><a href="/resources/">Resources</a><a href="/newsletter/">Newsletter</a><a href="/contact/">Contact</a><a class="cta" href="/execution-lab/#apply">Apply: Execution Lab</a></div></nav>
 
-<header class="hero" id="top">
+<style>.sp-banner{position:relative;height:min(56vh,520px);overflow:hidden;background:#070503}.sp-banner video{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}@media(max-width:760px){.sp-banner{height:auto;aspect-ratio:16/9}}.sp-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,5,3,.15),rgba(7,5,3,.8))}.sp-banner .cap{position:absolute;left:0;right:0;bottom:22px;z-index:2;text-align:center;font-family:"Libre Bodoni",serif;font-style:italic;color:#F1E2C6;letter-spacing:.04em;font-size:15px}.sp-shots{padding:36px 22px 40px;background:#0a0704;text-align:center}.sp-shots h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;color:#F1E2C6;font-size:clamp(28px,4vw,46px);margin:0 0 18px}.sp-shots video{width:100%;max-width:1100px;display:block;margin:0 auto;border:1px solid #3a2d1c}</style><section class="sp-banner" aria-label="Shameer walking down the stairs at TEDx"><video src="/speaking/speaking-banner.mp4" autoplay muted playsinline preload="auto" aria-hidden="true"></video><p class="cap">Survival Got Better at Hiding · TEDx Buckhead</p></section><header class="hero" id="top">
   <div class="hero-img"><img src="/img/hero-echo.jpg" alt="Shameer Lorde, keynote speaker, mid-talk on stage, with a second gold-toned image of him behind" fetchpriority="high"></div>
   <div class="hero-copy">
     <p class="cred">TEDx Speaker<i>|</i>Army Veteran<i>|</i>Entrepreneur</p>
@@ -269,7 +270,7 @@ footer a{text-decoration:none;color:var(--gold)}
   <div class="scroll" aria-hidden="true"></div>
 </header>
 
-<section class="pad" id="meet">
+<section class="sp-shots" aria-label="Stage shots from the TEDx talk"><h2>On the <em style="font-family:'Libre Bodoni',serif;text-transform:none;color:#E39D4D">stage</em></h2><video src="/speaking/speaking-shots.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Stage shots from the TEDx talk"></video></section><section class="pad" id="meet">
   <div class="wrap meet">
     <figure class="portrait rv">
       <img src="/img/DSC07327.jpg" alt="Shameer Lorde, keynote speaker, standing in a rust suede jacket and navy polo" loading="lazy">
@@ -433,7 +434,7 @@ footer a{text-decoration:none;color:var(--gold)}
 </section>
 
 <section class="final">
-  <img src="/img/DSC07316.jpg" alt="" loading="lazy">
+  <picture><source media="(min-width:760px)" srcset="/img/DSC07321.jpg"><img src="/img/DSC07316.jpg" alt="" loading="lazy"></picture>
   <div class="wrap rv">
     <div class="eyebrow">Your stage</div>
     <h2>Your next event deserves more than <em class="g">inspiration.</em></h2>
