@@ -249,6 +249,15 @@ footer a{text-decoration:none;color:var(--gold)}
 .proto{position:fixed;left:12px;bottom:12px;z-index:99;background:#fff;color:#000;font:700 10px var(--sans);letter-spacing:.16em;padding:8px 12px;text-transform:uppercase;opacity:.9}
 
 @media(min-width:760px){.final img{object-position:50% 0}}
+
+/* in-page tab bar */
+.subnav{position:sticky;top:70px;z-index:40;background:rgba(5,5,5,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-block:1px solid var(--line)}
+.subnav nav{display:flex;justify-content:center;align-items:center;gap:clamp(18px,3.2vw,44px);padding:13px 0;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+.subnav a{font:600 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--cream);opacity:.85}
+.subnav a:hover{color:var(--gold);opacity:1}
+.subnav a.sn-cta{border:1px solid var(--gold);padding:9px 16px;color:var(--gold);opacity:1}
+section[id]{scroll-margin-top:130px}
+@media(max-width:860px){.subnav{top:60px}.subnav nav{justify-content:flex-start;padding:12px var(--pad);gap:22px}section[id]{scroll-margin-top:118px}}
 /* 2026-12-05 positioning update */
 .hero h1{font-size:clamp(36px,4.5vw,72px);max-width:12em;margin-bottom:22px}
 .sigline{font:italic 500 clamp(18px,1.7vw,24px)/1.3 var(--serif);color:var(--gold);margin:0 0 24px}
@@ -329,6 +338,7 @@ footer a{text-decoration:none;color:var(--gold)}
   <a class="tedx-badge" href="#watch"><span><b>As seen on TEDx</b>TEDxBuckheadAve<br>Watch the talk &rarr;</span></a>
   <div class="scroll" aria-hidden="true"></div>
 </header>
+<div class="subnav" id="subnav"><div class="wrap"><nav aria-label="On this page"><a href="#formats">Formats</a><a href="#topics">Topics</a><a href="#meet">About</a><a href="#watch">Watch</a><a href="#outcomes">Outcomes</a><a class="sn-cta" href="#inquiry">Inquire</a></nav></div></div>
 
 <section class="topics pad" id="who">
   <div class="wrap who">
