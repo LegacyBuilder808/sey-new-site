@@ -117,7 +117,7 @@ h1 em,h2 em{text-shadow:0 0 24px rgba(227,157,77,.35)}
 <script>
 // ---- CONFIG (set before launch) ----
 const CONFIG={
-  captureUrl:"", // GoHighLevel form submit / inbound webhook URL. Empty = results still show, nothing is sent (staging).
+  captureUrl:"https://sey-capture-7k2q.netlify.app/capture", // saves the contact in GoHighLevel (Netlify function). Empty = nothing is sent.
   applyUrl:"https://execution.shameerempowersyou.com/",
   version:"v1.1-corrected (2026-11-06)"
 };
@@ -147,8 +147,8 @@ $("capture").onsubmit=async e=>{e.preventDefault();const fn=$("fn").value.trim()
  renderResult(total,prof,fn,em,sent,payload)};
 async function sendCopy(payload){try{const r=await fetch(CONFIG.captureUrl,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});return r.ok}catch(_){return false}}
 function noticeHtml(sent,em){
- if(sent===true)return `<div class="notice ok">An email with a copy of your results is on its way to <b>${em}</b>. If it doesn’t arrive in a few minutes, check your promotions or spam folder.</div>`;
- if(sent===false)return `<div class="notice err">We couldn’t send your copy just now. Your result is below and nothing is lost on your side.<br><button class="btn ghost" id="retry" type="button">Send my copy again</button></div>`;
+ if(sent===true)return `<div class="notice ok">Thank you. Your email <b>${em}</b> is saved, and your result is below.</div>`;
+ if(sent===false)return `<div class="notice err">We couldn’t save your email just now. Your result is below.<br><button class="btn ghost" id="retry" type="button">Try saving again</button></div>`;
  return `<div class="notice">Staging preview: no email is sent from this version.</div>`}
 function renderResult(total,prof,fn,em,sent,payload){const p=P[prof];const sec=(h,t)=>`<div class="card"><h3>${h}</h3><p>${t}</p></div>`;
  $("result").innerHTML=`${noticeHtml(sent,em)}<div class="eyebrow">${fn}, your result</div><h2>${prof}</h2><div class="gauge" role="img" aria-label="Score ${total} of 50, ${prof}"><div class="gtrack">${BANDS.map(b=>`<span class="seg${b[0]===prof?" on":""}" style="flex:${b[2]-b[1]+1}"></span>`).join("")}<i class="pin" style="left:${Math.min(100,total/50*100)}%"></i></div><div class="glabels">${BANDS.map(b=>`<span class="${b[0]===prof?"on":""}" style="flex:${b[2]-b[1]+1}">${b[0].replace("The ","")}</span>`).join("")}</div><div class="score">Score ${total} of 50</div></div><p style="color:var(--off);font-size:20px;margin-top:20px">${p.hero}</p>
