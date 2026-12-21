@@ -1,0 +1,45 @@
+/* Scroll-driven layer for the Execution Lab page. Adds motion only; no copy or layout changes. */
+#sp{position:fixed;top:0;left:0;right:0;height:3px;z-index:200;background:rgba(255,255,255,.06);pointer-events:none}
+#sp i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-deep),var(--gold));transform-origin:0 50%;transform:scaleX(0)}
+
+/* hero headline: words rise out of a mask on load */
+.sw{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
+.sw>span{display:inline-block;transform:translateY(105%);animation:swUp .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.12s + .15s)}
+@keyframes swUp{to{transform:none}}
+.el-art{will-change:transform;transform-style:preserve-3d}
+.el-art img{transition:box-shadow .4s}
+
+/* "so why are you still stuck": words fill in as you scroll */
+.wf .w{opacity:.16;transition:opacity .25s linear}
+.wf .w.on{opacity:1}
+
+/* 90 days: a track that fills while the counter runs, and the three phases light up in order */
+#dt{display:flex;align-items:center;gap:22px;margin-top:44px;font:700 11px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+#dt .bar{position:relative;flex:1;height:2px;background:rgba(255,255,255,.14)}
+#dt .bar i{position:absolute;inset:0;background:var(--gold);transform-origin:0 50%;transform:scaleX(0)}
+#dt .bar b{position:absolute;top:50%;left:0;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(212,169,76,.18),0 0 24px rgba(212,169,76,.6);transform:translate(-50%,-50%)}
+#dt .n{min-width:92px;text-align:right;color:var(--white);font-variant-numeric:tabular-nums}
+.steps .col{transition:opacity .5s,background .5s}
+.steps .col.dim{opacity:.28}
+.steps .col.lit{background:linear-gradient(180deg,rgba(212,169,76,.07),transparent 70%)}
+
+/* sticky apply bar after the hero */
+#ab{position:fixed;left:0;right:0;bottom:0;z-index:150;display:flex;gap:18px;align-items:center;justify-content:center;padding:14px var(--pad);background:rgba(8,8,8,.92);border-top:1px solid rgba(212,169,76,.35);backdrop-filter:blur(10px);transform:translateY(110%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+#ab.show{transform:none}
+#ab span{font:600 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+#ab .btn{padding:14px 24px;min-height:0}
+@media(max-width:700px){#ab span{display:none}}
+@media(prefers-reduced-motion:reduce){.sw>span{animation:none;transform:none}.wf .w{opacity:1}.incl .col{opacity:1;transform:none}.steps .col.dim{opacity:1}}
+
+/* "Everything you need": calm at rest. Three labelled groups, titles only; tap a title to read it. All original copy kept. */
+.inc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4.5vw,72px);margin-top:56px}
+.inc-lab{font:700 11px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);padding-bottom:18px;border-bottom:1px solid var(--gold)}
+.inc details{border-bottom:1px solid var(--line)}
+.inc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:22px 0;font:700 clamp(19px,1.7vw,25px)/1.25 var(--serif);color:var(--white);transition:color .25s}
+.inc summary::-webkit-details-marker{display:none}
+.inc summary::after{content:"+";flex:none;font:400 22px/1 var(--sans);color:var(--gold);transition:transform .3s}
+.inc details[open] summary{color:var(--gold)}
+.inc details[open] summary::after{transform:rotate(45deg)}
+.inc summary:hover{color:var(--gold)}
+.inc details p{margin:0 0 24px;color:#cfcabd;font-size:.92em;max-width:34em}
+@media(max-width:900px){.inc{grid-template-columns:1fr;gap:36px;margin-top:40px}}
