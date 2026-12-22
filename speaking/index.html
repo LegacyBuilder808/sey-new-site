@@ -143,6 +143,8 @@ ul.take li::before{content:"";position:absolute;left:0;top:1.35em;width:18px;hei
 
 /* additional topics */
 .more-topics{margin-top:clamp(64px,8vw,120px);border-top:1px solid var(--line);padding-top:clamp(48px,6vw,88px)}
+.more-topics.tight{margin-top:clamp(24px,3vw,48px)}
+.topics.tight-top{padding-top:clamp(72px,6.5vw,100px)}
 .more-head{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,80px);align-items:end;margin-bottom:48px}
 .more-head h2{margin-top:22px;font-size:clamp(32px,4.4vw,64px)}
 .more-head p{color:#d9d4c8;max-width:30em}.more-head p b{color:var(--gold);font-weight:500}
@@ -360,9 +362,9 @@ section[id]{scroll-margin-top:130px}
   </div>
 </section>
 
-<section class="topics pad" id="buyers">
+<section class="topics pad tight-top" id="buyers">
   <div class="wrap">
-    <div class="more-topics rv">
+    <div class="more-topics tight rv">
       <div class="more-head">
         <div><div class="eyebrow">How your team decides</div><h2>Four ways event teams decide. <em class="g">Each one finds the answer here.</em></h2></div>
         <p>Some teams want speed. Some want to see the result. Some want to trust the person. Some want the logic and the terms. Each section of this page answers one of them.</p>

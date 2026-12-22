@@ -69,3 +69,7 @@ h3.price{font-size:clamp(40px,5vw,64px);color:var(--gold)}
 .el-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,64px);align-items:center}
 .el-art{margin:0}.el-art img{width:100%;height:auto;border:1px solid rgba(212,169,76,.45);box-shadow:0 30px 90px rgba(0,0,0,.6)}
 @media(max-width:900px){.el-grid{grid-template-columns:1fr}.el-art{max-width:520px}}
+/* Home "Meet Shameer": photo starts at the section top; the text starts level with the face (about a third of the photo width down). Desktop only. */
+.meet-split{align-items:start}
+.meet-text{margin-top:calc(0.331 * (min(1240px,100vw) - 2*var(--pad) - clamp(36px,6vw,96px)) / 2.05)}
+@media(max-width:860px){.meet-text{margin-top:0}}
