@@ -51,7 +51,7 @@
 
   // 6. sticky apply bar
   const hero = $('header.phero'), apply = $('#apply');
-  const ab = document.body.appendChild(Object.assign(document.createElement('div'), { id: 'ab', innerHTML: '<span>The Execution Lab &nbsp;·&nbsp; Enrollment closes January 5</span><a class="btn solid" href="#apply">Apply for the Execution Lab</a>' }));
+  const ab = document.body.appendChild(Object.assign(document.createElement('div'), { id: 'ab', innerHTML: '<span>The Execution Lab &nbsp;·&nbsp; Enrollment closes January 26</span><a class="btn solid" href="#apply">Apply for the Execution Lab</a>' }));
 
   // 7. hero art: slow parallax + cursor tilt
   const art = $('.el-art'); let tx = 0, ty = 0;
